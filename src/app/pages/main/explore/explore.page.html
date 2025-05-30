@@ -1,0 +1,224 @@
+<!-- src/app/pages/main/explore/explore.page.html -->
+<ion-content [fullscreen]="true">
+  <div class="explore-container">
+    
+    <!-- ===== SECCIÓN DE BÚSQUEDA ===== -->
+    <div class="search-section">
+      <h1>🌍 Explora el mundo</h1>
+      <p>Descubre destinos increíbles para tu próxima aventura</p>
+      
+      <!-- Barra de búsqueda -->
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        (ionInput)="onSearchChange($event)"
+        placeholder="Busca tu destino ideal..."
+        show-clear-button="focus"
+        debounce="500"
+        class="custom-searchbar">
+      </ion-searchbar>
+    </div>
+
+    <!-- ===== FILTROS RÁPIDOS ===== -->
+    <div class="filters-section">
+      <h3>Filtrar por categoría</h3>
+      <div class="filters-grid">
+        <ion-chip 
+          *ngFor="let filter of filters" 
+          (click)="toggleFilter(filter)"
+          [color]="filter.active ? 'primary' : 'medium'"
+          [outline]="!filter.active">
+          <ion-icon [name]="filter.icon"></ion-icon>
+          <ion-label>{{ filter.name }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+    <!-- ===== DESTINOS DESTACADOS ===== -->
+    <div class="featured-section" *ngIf="!searchTerm">
+      <div class="section-header">
+        <h3>✨ Destinos destacados</h3>
+        <ion-button fill="clear" size="small" (click)="viewAllFeatured()">
+          Ver todos
+          <ion-icon name="chevron-forward" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <!-- Carrusel horizontal de destinos destacados -->
+      <div class="featured-carousel">
+        <div 
+          *ngFor="let destination of featuredDestinations" 
+          class="featured-card"
+          (click)="viewDestination(destination)">
+          
+          <!-- Imagen del destino -->
+          <div class="card-image">
+            <img [src]="destination.image" [alt]="destination.name">
+            <div class="card-overlay">
+              <div class="price-tag">
+                <span class="price">{{ destination.priceFrom }}</span>
+                <span class="currency">desde</span>
+              </div>
+              <ion-button 
+                fill="clear" 
+                size="small" 
+                class="favorite-btn"
+                (click)="toggleFavorite(destination, $event)">
+                <ion-icon 
+                  [name]="destination.isFavorite ? 'heart' : 'heart-outline'"
+                  [color]="destination.isFavorite ? 'danger' : 'light'">
+                </ion-icon>
+              </ion-button>
+            </div>
+          </div>
+          
+          <!-- Información del destino -->
+          <div class="card-content">
+            <h4>{{ destination.name }}</h4>
+            <p class="location">
+              <ion-icon name="location-outline"></ion-icon>
+              {{ destination.country }}
+            </p>
+            <div class="rating">
+              <ion-icon 
+                *ngFor="let star of getStarsArray(destination.rating)" 
+                name="star" 
+                color="warning">
+              </ion-icon>
+              <span class="rating-text">{{ destination.rating }} ({{ destination.reviews }} reseñas)</span>
+            </div>
+            <div class="features">
+              <ion-chip 
+                *ngFor="let feature of destination.features.slice(0, 2)" 
+                size="small" 
+                color="tertiary" 
+                outline="true">
+                {{ feature }}
+              </ion-chip>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LISTA DE DESTINOS / RESULTADOS DE BÚSQUEDA ===== -->
+    <div class="destinations-section">
+      <div class="section-header">
+        <h3>
+          {{ searchTerm ? 'Resultados de búsqueda' : '🏖️ Todos los destinos' }}
+          <span class="results-count">({{ filteredDestinations.length }})</span>
+        </h3>
+        
+        <!-- Botón de ordenar -->
+        <ion-button 
+          fill="outline" 
+          size="small" 
+          (click)="openSortModal()">
+          <ion-icon name="funnel-outline" slot="start"></ion-icon>
+          Ordenar
+        </ion-button>
+      </div>
+
+      <!-- Loading skeleton mientras cargan los datos -->
+      <div *ngIf="isLoading" class="loading-skeleton">
+        <div *ngFor="let item of [1,2,3,4]" class="skeleton-card">
+          <div class="skeleton-image"></div>
+          <div class="skeleton-content">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-subtitle"></div>
+            <div class="skeleton-features"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de destinos -->
+      <div class="destinations-grid" *ngIf="!isLoading">
+        <div 
+          *ngFor="let destination of filteredDestinations; trackBy: trackByDestination" 
+          class="destination-card"
+          (click)="viewDestination(destination)">
+          
+          <!-- Imagen del destino -->
+          <div class="card-image">
+            <img [src]="destination.image" [alt]="destination.name" loading="lazy">
+            <div class="card-badges">
+              <ion-badge *ngIf="destination.isNew" color="success">Nuevo</ion-badge>
+              <ion-badge *ngIf="destination.isHot" color="danger">Popular</ion-badge>
+            </div>
+            <div class="card-overlay">
+              <div class="price-info">
+                <span class="price">{{ destination.priceFrom }}</span>
+                <span class="period">/ persona</span>
+              </div>
+              <ion-button 
+                fill="clear" 
+                size="small" 
+                class="favorite-btn"
+                (click)="toggleFavorite(destination, $event)">
+                <ion-icon 
+                  [name]="destination.isFavorite ? 'heart' : 'heart-outline'"
+                  [color]="destination.isFavorite ? 'danger' : 'light'">
+                </ion-icon>
+              </ion-button>
+            </div>
+          </div>
+          
+          <!-- Contenido de la tarjeta -->
+          <div class="card-content">
+            <div class="destination-header">
+              <h4>{{ destination.name }}</h4>
+              <p class="location">
+                <ion-icon name="location-outline"></ion-icon>
+                {{ destination.country }}
+              </p>
+            </div>
+            
+            <p class="description">{{ destination.description }}</p>
+            
+            <div class="destination-meta">
+              <div class="rating">
+                <ion-icon 
+                  *ngFor="let star of getStarsArray(destination.rating)" 
+                  name="star" 
+                  color="warning">
+                </ion-icon>
+                <span class="rating-text">{{ destination.rating }}</span>
+                <span class="reviews-count">({{ destination.reviews }})</span>
+              </div>
+              
+              <div class="duration">
+                <ion-icon name="time-outline" color="medium"></ion-icon>
+                <span>{{ destination.duration }}</span>
+              </div>
+            </div>
+            
+            <!-- Características del destino -->
+            <div class="features">
+              <ion-chip 
+                *ngFor="let feature of destination.features.slice(0, 3)" 
+                size="small" 
+                color="tertiary" 
+                outline="true">
+                {{ feature }}
+              </ion-chip>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje cuando no hay resultados -->
+      <div *ngIf="filteredDestinations.length === 0 && !isLoading" class="no-results">
+        <ion-icon name="search-outline" color="medium"></ion-icon>
+        <h3>No se encontraron destinos</h3>
+        <p>Intenta con otros términos de búsqueda o ajusta los filtros</p>
+      </div>
+    </div>
+
+    <!-- ===== BOTÓN FLOTANTE PARA CREAR VIAJE ===== -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button color="primary" (click)="createTripFromExplore()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+  </div>
+</ion-content>

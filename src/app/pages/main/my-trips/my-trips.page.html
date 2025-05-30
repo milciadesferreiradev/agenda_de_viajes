@@ -1,0 +1,194 @@
+<!-- src/app/pages/main/my-trip/my-trip.page.html -->
+<ion-content [fullscreen]="true">
+  <div class="my-trips-container">
+    
+    <!-- ===== HEADER SIMPLIFICADO ===== -->
+    <div class="header-section">
+      <div class="page-title">
+        <h2>Mis Viajes</h2>
+        <p>Gestiona tus aventuras</p>
+      </div>
+    </div>
+
+    <!-- ===== TABS DE CATEGORÍAS (SOLO ACTIVOS Y COMPLETADOS) ===== -->
+    <div class="tabs-section">
+      <div class="tab-buttons">
+        <button 
+          *ngFor="let tab of tabs" 
+          class="tab-button"
+          [class.active]="selectedTab === tab.id"
+          (click)="selectTab(tab.id)">
+          <ion-icon [name]="tab.icon"></ion-icon>
+          <span>{{ tab.label }}</span>
+          <ion-badge 
+            *ngIf="tab.count > 0" 
+            [color]="tab.badgeColor"
+            class="tab-badge">
+            {{ tab.count }}
+          </ion-badge>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== CONTENIDO POR TAB ===== -->
+    
+    <!-- Loading skeleton -->
+    <div *ngIf="isLoading" class="loading-section">
+      <div *ngFor="let item of [1,2,3]" class="skeleton-trip-card">
+        <div class="skeleton-image"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-title"></div>
+          <div class="skeleton-subtitle"></div>
+          <div class="skeleton-meta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: VIAJES ACTIVOS ===== -->
+    <div *ngIf="selectedTab === 'active' && !isLoading" class="trips-section">
+      <div class="section-header" *ngIf="activeTrips.length > 0">
+        <h3>🚀 Próximos viajes</h3>
+        <p>Tus aventuras que están por comenzar</p>
+      </div>
+
+      <!-- Lista de viajes activos -->
+      <div class="trips-list" *ngIf="activeTrips.length > 0">
+        <div 
+          *ngFor="let trip of activeTrips; trackBy: trackByTripId" 
+          class="trip-card active">
+          
+          <!-- Imagen del destino (placeholder SIN BADGE) -->
+          <div class="trip-image">
+            <div class="placeholder-image">
+              <ion-icon name="location-outline" size="large" color="medium"></ion-icon>
+            </div>
+            <!-- Badge "Activo" ELIMINADO -->
+            <!-- Mostrar días hasta el viaje -->
+            <div class="days-countdown" *ngIf="getDaysUntilTrip(trip) >= 0">
+              <div class="countdown-number">{{ getDaysUntilTrip(trip) }}</div>
+              <div class="countdown-label">días</div>
+            </div>
+          </div>
+          
+          <!-- Información del viaje -->
+          <div class="trip-content">
+            <div class="trip-header">
+              <h4>{{ trip.destination }}</h4>
+              <div class="trip-dates">
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ formatDateRange(trip.startDate, trip.endDate) }}
+              </div>
+            </div>
+            
+            <div class="trip-details">
+              <div class="detail-item" *ngIf="trip.startDate && trip.endDate">
+                <ion-icon name="time-outline" color="primary"></ion-icon>
+                <span>{{ calculateDuration(trip.startDate, trip.endDate) }} días</span>
+              </div>
+              <div class="detail-item" *ngIf="trip.travelers">
+                <ion-icon name="people-outline" color="success"></ion-icon>
+                <span>{{ trip.travelers }} personas</span>
+              </div>
+              <div class="detail-item" *ngIf="trip.budget">
+                <ion-icon name="wallet-outline" color="warning"></ion-icon>
+                <span>${{ trip.budget }}</span>
+              </div>
+              <div class="detail-item" *ngIf="trip.tripType">
+                <ion-icon name="flag-outline" color="tertiary"></ion-icon>
+                <span>{{ getTripTypeLabel(trip.tripType) }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Botones de acción SOLO MENÚ -->
+          <div class="trip-actions">
+            <ion-button 
+              size="small" 
+              fill="clear" 
+              color="medium"
+              (click)="showTripOptions(trip, $event)">
+              <ion-icon name="ellipsis-vertical"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado vacío para viajes activos -->
+      <div *ngIf="activeTrips.length === 0" class="empty-state">
+        <ion-icon name="airplane-outline" color="medium"></ion-icon>
+        <h3>No tienes viajes activos</h3>
+        <p>¡Es hora de planificar tu próxima aventura!</p>
+      </div>
+    </div>
+
+    <!-- ===== TAB: VIAJES COMPLETADOS ===== -->
+    <div *ngIf="selectedTab === 'completed' && !isLoading" class="trips-section">
+      <div class="section-header" *ngIf="completedTrips.length > 0">
+        <h3>✅ Viajes completados</h3>
+        <p>Tus aventuras vividas y recuerdos guardados</p>
+      </div>
+
+      <!-- Lista de viajes completados -->
+      <div class="trips-list" *ngIf="completedTrips.length > 0">
+        <div 
+          *ngFor="let trip of completedTrips; trackBy: trackByTripId" 
+          class="trip-card completed">
+          
+          <!-- Imagen del destino (placeholder) -->
+          <div class="trip-image">
+            <div class="placeholder-image">
+              <ion-icon name="checkmark-circle" size="large" color="success"></ion-icon>
+            </div>
+            <div class="trip-status">
+              <ion-badge color="success">Completado</ion-badge>
+            </div>
+            <div class="completion-date">
+              {{ formatCompletionDate(trip.endDate) }}
+            </div>
+          </div>
+          
+          <!-- Información del viaje -->
+          <div class="trip-content">
+            <div class="trip-header">
+              <h4>{{ trip.destination }}</h4>
+              <div class="trip-dates">
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ formatDateRange(trip.startDate, trip.endDate) }}
+              </div>
+            </div>
+            
+            <div class="trip-summary">
+              <div class="summary-item">
+                <ion-icon name="time-outline"></ion-icon>
+                <span>{{ calculateDuration(trip.startDate, trip.endDate) }} días</span>
+              </div>
+              <div class="summary-item" *ngIf="trip.tripType">
+                <ion-icon name="flag-outline"></ion-icon>
+                <span>{{ getTripTypeLabel(trip.tripType) }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Botones de acción SOLO MENÚ -->
+          <div class="trip-actions">
+            <ion-button 
+              size="small" 
+              fill="clear" 
+              color="medium"
+              (click)="showTripOptions(trip, $event)">
+              <ion-icon name="ellipsis-vertical"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado vacío para viajes completados -->
+      <div *ngIf="completedTrips.length === 0" class="empty-state">
+        <ion-icon name="checkmark-circle-outline" color="medium"></ion-icon>
+        <h3>Aún no has completado viajes</h3>
+        <p>Cuando termines tus aventuras aparecerán aquí</p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,12 +1,5 @@
 /*
  * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
 /* Core CSS required for Ionic components to work properly */
@@ -25,140 +18,175 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+/* ===== CONFIGURACIONES GLOBALES BÁSICAS ===== */
 ion-button {
-    text-transform: none;
+  text-transform: none;  // Sin mayúsculas automáticas
 }
 
-// safe padding for ios
+/* ===== CLASES UTILITARIAS GLOBALES ===== */
 .safe-p-bottom {
-    padding-bottom: constant(safe-area-inset-bottom); // for ios 13+
-    padding-bottom: env(safe-area-inset-bottom); // for previous ios versions
+  padding-bottom: constant(safe-area-inset-bottom); // iOS 13+
+  padding-bottom: env(safe-area-inset-bottom);      // iOS anteriores
 }
 
 .submit {
-    margin-top: 40px;
+  margin-top: 40px;
 }
 
 .empty {
-    text-align: center;
-    padding: 60px;
-    opacity: 30%;
+  text-align: center;
+  padding: 60px;
+  opacity: 30%;
 
-    ion-icon {
-        font-size: 100px;
-    }
+  ion-icon {
+    font-size: 100px;
+  }
 }
 
 .d-flex-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-
+/* ===== COMPONENTES PERSONALIZADOS GLOBALES ===== */
 .custom-input {
-    --border-color: #e0e0e0;
-    --border-radius: 15px;
-    --border-style: solid;
-    --border-width: 1px;
-    margin: 20px 0;
+  --border-color: #e0e0e0;
+  --border-radius: 15px;
+  --border-style: solid;
+  --border-width: 1px;
+  margin: 20px 0;
 
-    ion-label {
-        position: relative;
-        bottom: 2px;
-    }
+  ion-label {
+    position: relative;
+    bottom: 2px;
+  }
 
-    .eye-icon {
-        position: relative;
-        top: 13px;
-    }
+  .eye-icon {
+    position: relative;
+    top: 13px;
+  }
 }
 
 .validators {
-    color: var(--ion-color-danger);
-    font-size: 13px;
-    text-align: center;
+  color: var(--ion-color-danger);
+  font-size: 13px;
+  text-align: center;
 }
 
-
 .auth-form {
-    width: 100%;
-    text-align: center;
-    padding: 20px;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
 }
 
 .product-item {
-    --padding-top: 20px;
+  --padding-top: 20px;
 
-    ion-avatar {
-        width: 70px;
-        height: 80px;
-        --border-radius: 15px;
+  ion-avatar {
+    width: 70px;
+    height: 80px;
+    --border-radius: 15px;
+  }
+
+  .name {
+    font-weight: 600;
+    padding-bottom: 5px;
+  }
+
+  .data {
+    font-size: 13px;
+
+    strong {
+      font-weight: 500;
     }
+  }
 
-    .name {
-        font-weight: 600;
-        padding-bottom: 5px;
-    }
+  .option-btn {
+    font-size: 27px;
+  }
 
-    .data {
-        font-size: 13px;
-
-        strong {
-            font-weight: 500;
-        }
-    }
-
-    .option-btn {
-        font-size: 27px;
-    }
-
-    ion-chip {
-        font-size: 14px;
-        border-radius: 10px;
-        margin-left: 0;
-    }
+  ion-chip {
+    font-size: 14px;
+    border-radius: 10px;
+    margin-left: 0;
+  }
 }
 
+/* ===== CONFIGURACIÓN PARA SIDE MENU ===== */
+/* Espaciado global para páginas dentro del side menu */
+#main-content {
+  ion-content {
+    --padding-top: 60px !important;  // Espacio después del header
+  }
+  
+  ion-header {
+    margin-bottom: 0 !important;
+    
+    /* Header más compacto */
+    ion-toolbar {
+      --min-height: 44px !important;
+      --padding-top: 2px !important;
+      --padding-bottom: 2px !important;
+      height: 44px !important;
+    }
+    
+    ion-title {
+      font-size: 16px !important;
+      line-height: 1.2 !important;
+    }
+    
+    ion-buttons ion-button {
+      --padding-start: 6px !important;
+      --padding-end: 6px !important;
+    }
+  }
+}
+
+/* Reset para router outlet */
+ion-router-outlet {
+  --padding-top: 0 !important;
+  --offset-top: 0 !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
 @media (min-width: 769px) {
-    .auth-form {
-        width: 500px;
-    }
+  .auth-form {
+    width: 500px;
+  }
 
-    .add-update-modal {
-        --height: 680px;
-    }
+  .add-update-modal {
+    --height: 680px;
+  }
 
-    .toast-verde {
-        --background: #2dd36f;
-        /* verde brillante (Ionic success real) */
-        --color: #ffffff;
-        /* texto blanco */
-        --border-radius: 8px;
-        --box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
-    }
+  .toast-verde {
+    --background: #2dd36f;
+    --color: #ffffff;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  }
 
-   .logo-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-top: 20px;
-}
+  .logo-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 20px;
+  }
 
-.logo-img {
-  height: 200px;
-  margin-bottom: 8px;
-}
+  .logo-img {
+    height: 200px;
+    margin-bottom: 8px;
+  }
 
-h1 {
-  margin: 0;
-  font-size: 2rem;
-}
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
 
-.subtext {
-  margin-top: 8px;       // Espacio después del título
-  font-size: 1rem;
-  color: #666;
-}
+  .subtext {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #666;
+  }
 }

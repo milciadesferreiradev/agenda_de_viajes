@@ -1,13 +1,149 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>home</ion-title>
-  </ion-toolbar>
-</ion-header>
-
+<!-- src/app/pages/main/home/home.page.html -->
 <ion-content [fullscreen]="true">
-  <ion-button (click)="singOut()">
-    Cerrar Sesion
-  </ion-button>
+  <div class="home-container">
+    
+    <!-- ===== HEADER CON SALUDO SIMPLE ===== -->
+    <div class="welcome-section">
+      <div class="user-greeting">
+        <h1>{{ getGreeting() }}</h1>
+        <p>{{ user?.name || 'Viajero' }} 👋</p>
+      </div>
+    </div>
+
+    <!-- ===== ACCIONES PRINCIPALES ===== -->
+    <div class="main-actions-section">
+      <h3>¿Qué quieres hacer hoy?</h3>
+      
+      <div class="actions-grid">
+        <!-- Planificar Viaje -->
+        <div class="action-card primary" (click)="navigateTo('/main/trip-planner')">
+          <div class="action-icon">
+            <ion-icon name="add-circle-outline"></ion-icon>
+          </div>
+          <div class="action-content">
+            <h4>Planificar Viaje</h4>
+            <p>Crea tu próxima aventura</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="action-arrow"></ion-icon>
+        </div>
+        
+        <!-- Explorar Destinos -->
+        <div class="action-card success" (click)="navigateTo('/main/explore')">
+          <div class="action-icon">
+            <ion-icon name="compass-outline"></ion-icon>
+          </div>
+          <div class="action-content">
+            <h4>Explorar Destinos</h4>
+            <p>Descubre lugares increíbles</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="action-arrow"></ion-icon>
+        </div>
+        
+        <!-- Mis Viajes -->
+        <div class="action-card warning" (click)="navigateTo('/main/my-trips')">
+          <div class="action-icon">
+            <ion-icon name="airplane-outline"></ion-icon>
+          </div>
+          <div class="action-content">
+            <h4>Mis Viajes</h4>
+            <p>Gestiona tus aventuras</p>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="action-arrow"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ESTADÍSTICAS DESDE BASE DE DATOS ===== -->
+    <div class="stats-section">
+      <h3>Tus números</h3>
+      
+      <div class="stats-grid" *ngIf="!isLoadingStats">
+        <div class="stat-card">
+          <div class="stat-number">{{ userStats.totalTrips }}</div>
+          <div class="stat-label">Viajes</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">{{ userStats.completedTrips }}</div>
+          <div class="stat-label">Completados</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">{{ userStats.upcomingTrips }}</div>
+          <div class="stat-label">Próximos</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">{{ userStats.countriesVisited }}</div>
+          <div class="stat-label">Países</div>
+        </div>
+      </div>
+
+      <!-- Loading de estadísticas -->
+      <div class="stats-loading" *ngIf="isLoadingStats">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando estadísticas...</p>
+      </div>
+    </div>
+
+    <!-- ===== PRÓXIMO VIAJE DESDE BD ===== -->
+    <div class="next-trip-section" *ngIf="nextTrip">
+      <h3>Tu próximo viaje</h3>
+      
+      <div class="trip-card">
+        <div class="trip-info">
+          <div class="trip-destination">
+            <h4>{{ nextTrip.destination }}</h4>
+            <p>{{ formatDateRange(nextTrip.startDate, nextTrip.endDate) }}</p>
+          </div>
+          <div class="trip-countdown">
+            <div class="countdown-number">{{ nextTrip.daysUntilTrip }}</div>
+            <div class="countdown-label">días</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DESTINOS RECOMENDADOS SIMPLES ===== -->
+    <div class="recommendations-section">
+      <div class="section-header">
+        <h3>Lugares que te pueden gustar</h3>
+        <ion-button fill="clear" size="small" (click)="navigateTo('/main/explore')">
+          Ver más
+        </ion-button>
+      </div>
+      
+      <div class="destinations-list">
+        <div 
+          *ngFor="let destination of recommendedDestinations.slice(0, 3)" 
+          class="destination-item"
+          (click)="viewDestinationDetail(destination)">
+          
+          <div class="destination-info">
+            <h5>{{ destination.name }}</h5>
+            <p>{{ destination.country }}</p>
+          </div>
+          
+          <div class="destination-rating">
+            <ion-icon name="star" color="warning"></ion-icon>
+            <span>{{ destination.rating }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TIP SIMPLE ===== -->
+    <div class="tip-section">
+      <div class="tip-card">
+        <div class="tip-icon">
+          <ion-icon name="bulb-outline"></ion-icon>
+        </div>
+        <div class="tip-content">
+          <h4>{{ dailyTip.title }}</h4>
+          <p>{{ dailyTip.description }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </ion-content>
-
-

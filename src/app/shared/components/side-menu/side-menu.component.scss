@@ -1,0 +1,204 @@
+/* src/app/shared/components/side-menu/side-menu.component.scss */
+
+ion-menu {
+  --width: 280px;
+  
+/* ===== HEADER DEL SIDE MENU ===== */
+ion-header {
+  ion-toolbar {
+    --min-height: 44px;        // CORREGIDO: Más delgado (default 56px)
+    --padding-top: 4px;        // Menos padding arriba
+    --padding-bottom: 4px;     // Menos padding abajo
+    
+    ion-title {
+      font-size: 18px;         // CORREGIDO: Título más pequeño
+      font-weight: 500;        // Peso de fuente más ligero
+    }
+    
+    ion-buttons {
+      ion-button {
+        --padding-start: 8px;  // Botones más compactos
+        --padding-end: 8px;
+      }
+    }
+  }
+}
+  
+  ion-content {
+    --background: #f8f9fa;
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      padding: 20px 16px;
+      background: white;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        margin-right: 12px;
+        
+        img {
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+
+      // ===== NUEVO AVATAR COLORIDO =====
+      .user-avatar-colored {
+        width: 50px;
+        height: 50px;
+        margin-right: 12px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: scale(1.05);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar-initials {
+          font-size: 1.2rem;
+          font-weight: 700;
+          color: white;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+          letter-spacing: -0.02em;
+        }
+      }
+      
+      .user-info {
+        flex: 1;
+        
+        h3 {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--ion-color-dark);
+        }
+        
+        p {
+          margin: 2px 0 0 0;
+          font-size: 14px;
+          color: var(--ion-color-medium);
+        }
+      }
+    }
+    
+    .menu-list {
+      background: transparent;
+      
+      .menu-item {
+        --background: white;
+        --padding-start: 16px;
+        --padding-end: 16px;
+        --inner-padding-end: 8px;
+        margin: 4px 8px;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateX(4px);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-icon {
+          font-size: 22px;
+          margin-right: 8px;
+        }
+        
+        .menu-label {
+          font-weight: 500;
+          font-size: 15px;
+        }
+        
+        .arrow-icon {
+          font-size: 16px;
+          transition: transform 0.2s ease;
+        }
+        
+        &:active .arrow-icon {
+          transform: translateX(2px);
+        }
+      }
+      
+      .menu-divider {
+        --background: transparent;
+        margin: 16px 0 8px 0;
+        
+        ion-label {
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+          color: var(--ion-color-medium);
+          letter-spacing: 0.5px;
+        }
+      }
+      
+      .logout-item {
+        margin-top: 16px;
+        border: 1px solid var(--ion-color-danger-tint);
+        
+        &:hover {
+          --background: var(--ion-color-danger-tint);
+          
+          .menu-label {
+            color: white !important;
+          }
+          
+          .menu-icon {
+            color: white !important;
+          }
+        }
+      }
+    }
+    
+    .app-version {
+      position: absolute;
+      bottom: 16px;
+      width: 100%;
+      text-align: center;
+      
+      p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--ion-color-medium);
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  ion-menu {
+    --width: 260px;
+  }
+}
+
+// Animation improvements
+ion-menu.md ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+// Menu button styles for header
+.menu-button {
+  --color: white;
+  --border-radius: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  
+  ion-icon {
+    font-size: 24px;
+  }
+}

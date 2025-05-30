@@ -1,0 +1,141 @@
+<ion-menu contentId="main-content" type="overlay" menuId="main-menu">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>
+        <div class="menu-header">
+          <ion-icon name="airplane" class="header-icon"></ion-icon>
+          <span class="app-name">Trip Planner</span>
+        </div>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <!-- User Profile Section con Avatar Colorido -->
+    <div class="user-profile" *ngIf="currentUser?.email">
+      <!-- Avatar colorido igual al del perfil -->
+      <div class="user-avatar-colored" [style.background-color]="getAvatarColor()">
+        <span class="avatar-initials">{{ getUserInitials() }}</span>
+      </div>
+      <div class="user-info">
+        <h3>{{ getUserDisplayName() }}</h3>
+        <p>{{ getUserEmail() }}</p>
+      </div>
+    </div>
+
+    <!-- Guest Profile Section (if no user) -->
+    <div class="user-profile" *ngIf="!currentUser?.email">
+      <ion-avatar class="user-avatar">
+        <ion-icon name="person-circle" size="large"></ion-icon>
+      </ion-avatar>
+      <div class="user-info">
+        <h3>Invitado</h3>
+        <p>Inicia sesión para guardar tus viajes</p>
+      </div>
+    </div>
+
+    <ion-list class="menu-list">
+      <!-- Main Navigation Items -->
+      <ion-item 
+        button 
+        *ngFor="let option of menuOptions" 
+        (click)="navigate(option.url)"
+        lines="none"
+        class="menu-item">
+        
+        <ion-icon 
+          [name]="option.icon" 
+          slot="start" 
+          [color]="option.color"
+          class="menu-icon">
+        </ion-icon>
+        
+        <ion-label class="menu-label">
+          {{ option.title }}
+        </ion-label>
+        
+        <ion-icon 
+          name="chevron-forward-outline" 
+          slot="end" 
+          color="medium"
+          class="arrow-icon">
+        </ion-icon>
+      </ion-item>
+      
+      <!-- User Actions -->
+      <ion-item 
+        button 
+        lines="none" 
+        class="menu-item"
+        *ngIf="!currentUser?.email"
+        (click)="navigate('/auth')">
+        
+        <ion-icon 
+          name="log-in-outline" 
+          slot="start" 
+          color="success"
+          class="menu-icon">
+        </ion-icon>
+        
+        <ion-label class="menu-label" color="success">
+          Iniciar Sesión
+        </ion-label>
+      </ion-item>
+
+      <!-- Sign Out (only if user is logged in) -->
+      <ion-item 
+        button 
+        (click)="signOut()" 
+        lines="none" 
+        class="menu-item logout-item"
+        *ngIf="currentUser?.email">
+        
+        <ion-icon 
+          name="log-out-outline" 
+          slot="start" 
+          color="danger"
+          class="menu-icon">
+        </ion-icon>
+        
+        <ion-label class="menu-label" color="danger">
+          Cerrar Sesión
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- App Version -->
+    <div class="app-version">
+      <p>Versión 1.0.0</p>
+      <p>Trip Planner App © 2025</p>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<!-- Main Content Container -->
+<div class="ion-page" id="main-content">
+  <!-- Header with Menu Button -->
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button 
+          menu="main-menu" 
+          class="menu-button"
+          color="light">
+        </ion-menu-button>
+      </ion-buttons>
+      
+      <ion-title>
+        Trip Planner
+      </ion-title>
+      
+      <ion-buttons slot="end">
+        <ion-button fill="clear" color="light">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Router Outlet - Aquí se cargan las páginas -->
+  <ion-router-outlet></ion-router-outlet>
+</div>

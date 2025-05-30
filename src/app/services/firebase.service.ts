@@ -44,7 +44,7 @@ getAuth() {
  
   // ======== Cerra Sesion ============
 
-singOut() {
+signOut() {
   getAuth().signOut();
   localStorage.removeItem('user'); //cerrar sesion completamente sacando de localStorage el usuario 
   this.utilsSvc.routerLink('/auth');

@@ -1,0 +1,641 @@
+/* src/app/pages/main/explore/explore.page.scss */
+
+/* ===== CONFIGURACIÓN DEL CONTENIDO ===== */
+ion-content {
+  --background: #f8f9fa;  // Fondo gris muy claro
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.explore-container {
+  padding: 20px 16px 80px 16px;  // Padding bottom extra para FAB
+  max-width: 1200px;             // Ancho máximo en pantallas grandes
+  margin: 0 auto;                // Centrar contenido
+
+  /* ===== SECCIÓN DE BÚSQUEDA ===== */
+  .search-section {
+    text-align: center;
+    margin-bottom: 24px;
+    
+    /* Título principal */
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--ion-color-dark);
+      margin: 0 0 8px 0;
+    }
+    
+    /* Subtítulo */
+    p {
+      color: var(--ion-color-medium);
+      font-size: 16px;
+      margin: 0 0 20px 0;
+    }
+    
+    /* Barra de búsqueda personalizada */
+    .custom-searchbar {
+      --background: #ffffff;
+      --border-radius: 16px;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --color: var(--ion-color-dark);
+      --placeholder-color: var(--ion-color-medium);
+      --icon-color: var(--ion-color-primary);
+      margin: 0;
+    }
+  }
+
+  /* ===== SECCIÓN DE FILTROS ===== */
+  .filters-section {
+    margin-bottom: 24px;
+    
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin: 0 0 12px 0;
+    }
+    
+    /* Grid de filtros */
+    .filters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      
+      ion-chip {
+        --border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        /* Efectos hover */
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        ion-icon {
+          margin-right: 4px;
+        }
+      }
+    }
+  }
+
+  /* ===== SECCIÓN DE DESTACADOS ===== */
+  .featured-section {
+    margin-bottom: 32px;
+    
+    /* Header de la sección */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      
+      h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        margin: 0;
+      }
+      
+      ion-button {
+        --border-radius: 12px;
+        height: 32px;
+      }
+    }
+    
+    /* Carrusel horizontal */
+    .featured-carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 8px 0 16px 0;
+      scroll-snap-type: x mandatory;
+      
+      /* Ocultar scrollbar */
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      
+      /* Tarjetas destacadas */
+      .featured-card {
+        min-width: 280px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        scroll-snap-align: start;
+        
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Imagen del destino destacado */
+        .card-image {
+          position: relative;
+          height: 180px;
+          overflow: hidden;
+          
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+          }
+          
+          &:hover img {
+            transform: scale(1.05);
+          }
+          
+          /* Overlay con precio y favorito */
+          .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 16px;
+            
+            .price-tag {
+              background: rgba(255, 255, 255, 0.9);
+              padding: 6px 12px;
+              border-radius: 12px;
+              backdrop-filter: blur(10px);
+              
+              .price {
+                font-weight: 700;
+                color: var(--ion-color-primary);
+                font-size: 16px;
+              }
+              
+              .currency {
+                font-size: 12px;
+                color: var(--ion-color-medium);
+                margin-left: 4px;
+              }
+            }
+            
+            .favorite-btn {
+              background: rgba(255, 255, 255, 0.2);
+              border-radius: 50%;
+              backdrop-filter: blur(10px);
+              width: 40px;
+              height: 40px;
+            }
+          }
+        }
+        
+        /* Contenido de la tarjeta destacada */
+        .card-content {
+          padding: 16px;
+          
+          h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ion-color-dark);
+            margin: 0 0 4px 0;
+          }
+          
+          .location {
+            display: flex;
+            align-items: center;
+            color: var(--ion-color-medium);
+            font-size: 14px;
+            margin: 0 0 8px 0;
+            
+            ion-icon {
+              margin-right: 4px;
+              font-size: 16px;
+            }
+          }
+          
+          .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            
+            ion-icon {
+              font-size: 14px;
+              margin-right: 2px;
+            }
+            
+            .rating-text {
+              font-size: 14px;
+              font-weight: 500;
+              color: var(--ion-color-dark);
+              margin-left: 4px;
+            }
+          }
+          
+          .features {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            
+            ion-chip {
+              font-size: 12px;
+              height: 24px;
+              --border-width: 1px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* ===== SECCIÓN DE DESTINOS PRINCIPALES ===== */
+  .destinations-section {
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      
+      h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        margin: 0;
+        
+        .results-count {
+          color: var(--ion-color-medium);
+          font-weight: 400;
+          font-size: 14px;
+        }
+      }
+    }
+    
+    /* Loading skeleton */
+    .loading-skeleton {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      
+      .skeleton-card {
+        background: white;
+        border-radius: 16px;
+        padding: 16px;
+        
+        .skeleton-image {
+          width: 100%;
+          height: 200px;
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: loading 1.5s infinite;
+          border-radius: 12px;
+          margin-bottom: 12px;
+        }
+        
+        .skeleton-content {
+          .skeleton-title {
+            width: 80%;
+            height: 20px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+            margin-bottom: 8px;
+          }
+          
+          .skeleton-subtitle {
+            width: 60%;
+            height: 16px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+            margin-bottom: 12px;
+          }
+          
+          .skeleton-features {
+            width: 100%;
+            height: 24px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+    
+    /* Grid responsive de destinos */
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      
+      .destination-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Imagen del destino */
+        .card-image {
+          position: relative;
+          height: 200px;
+          overflow: hidden;
+          
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+          }
+          
+          &:hover img {
+            transform: scale(1.05);
+          }
+          
+          /* Badges de nuevo/popular */
+          .card-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 6px;
+            
+            ion-badge {
+              font-size: 11px;
+              font-weight: 600;
+              padding: 4px 8px;
+            }
+          }
+          
+          /* Overlay con precio y favorito */
+          .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 16px;
+            
+            .price-info {
+              background: rgba(255, 255, 255, 0.95);
+              padding: 8px 12px;
+              border-radius: 12px;
+              backdrop-filter: blur(10px);
+              
+              .price {
+                font-weight: 700;
+                color: var(--ion-color-primary);
+                font-size: 18px;
+              }
+              
+              .period {
+                font-size: 12px;
+                color: var(--ion-color-medium);
+                display: block;
+              }
+            }
+            
+            .favorite-btn {
+              background: rgba(255, 255, 255, 0.2);
+              border-radius: 50%;
+              backdrop-filter: blur(10px);
+              width: 44px;
+              height: 44px;
+            }
+          }
+        }
+        
+        /* Contenido de la tarjeta */
+        .card-content {
+          padding: 20px;
+          
+          .destination-header {
+            margin-bottom: 12px;
+            
+            h4 {
+              font-size: 20px;
+              font-weight: 600;
+              color: var(--ion-color-dark);
+              margin: 0 0 4px 0;
+            }
+            
+            .location {
+              display: flex;
+              align-items: center;
+              color: var(--ion-color-medium);
+              font-size: 14px;
+              margin: 0;
+              
+              ion-icon {
+                margin-right: 4px;
+                font-size: 16px;
+              }
+            }
+          }
+          
+          .description {
+            color: var(--ion-color-medium);
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 0 0 16px 0;
+          }
+          
+          .destination-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            
+            .rating {
+              display: flex;
+              align-items: center;
+              
+              ion-icon {
+                font-size: 14px;
+                margin-right: 2px;
+              }
+              
+              .rating-text {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--ion-color-dark);
+                margin: 0 4px;
+              }
+              
+              .reviews-count {
+                font-size: 12px;
+                color: var(--ion-color-medium);
+              }
+            }
+            
+            .duration {
+              display: flex;
+              align-items: center;
+              color: var(--ion-color-medium);
+              font-size: 14px;
+              
+              ion-icon {
+                margin-right: 4px;
+                font-size: 16px;
+              }
+            }
+          }
+          
+          .features {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            
+            ion-chip {
+              font-size: 12px;
+              height: 28px;
+              --border-width: 1px;
+            }
+          }
+        }
+      }
+    }
+    
+    /* Mensaje sin resultados */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--ion-color-medium);
+      
+      ion-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+      }
+      
+      h3 {
+        font-size: 18px;
+        margin: 0 0 8px 0;
+      }
+      
+      p {
+        font-size: 14px;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* ===== ANIMACIÓN DE LOADING ===== */
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .explore-container {
+    padding: 16px 12px 80px 12px;
+    
+    .search-section {
+      h1 {
+        font-size: 24px;
+      }
+      
+      p {
+        font-size: 14px;
+      }
+    }
+    
+    .featured-carousel {
+      .featured-card {
+        min-width: 250px;
+      }
+    }
+    
+    .destinations-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .filters-grid {
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .explore-container {
+    .featured-carousel {
+      .featured-card {
+        min-width: 220px;
+        
+        .card-image {
+          height: 150px;
+        }
+      }
+    }
+    
+    .destination-card {
+      .card-image {
+        height: 180px;
+      }
+    }
+  }
+}
+
+/* ===== AJUSTE PARA FAB EN MÓVILES - EXPLORE ===== */
+/* Agregar al final de tu explore.page.scss */
+
+/* Forzar comportamiento del FAB */
+ion-fab[vertical="bottom"][horizontal="end"] {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 1000 !important;
+  
+  ion-fab-button {
+    position: relative !important;
+    --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+/* Para móviles específicamente */
+@media (max-width: 768px) {
+  ion-fab[vertical="bottom"][horizontal="end"] {
+    bottom: 16px !important;
+    right: 16px !important;
+    
+    ion-fab-button {
+      width: 50px !important;
+      height: 50px !important;
+      
+      ion-icon {
+        font-size: 20px !important;
+      }
+    }
+  }
+  
+  /* Asegurar scroll en el contenido */
+  .explore-container {
+    padding-bottom: 100px !important;
+    min-height: calc(100vh - 60px);
+  }
+}
+
+/* Si aún no funciona, usar esta alternativa */
+@media (max-width: 768px) {
+  ion-content {
+    --padding-bottom: 80px !important;
+  }
+}

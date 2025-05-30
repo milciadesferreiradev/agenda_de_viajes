@@ -1,13 +1,95 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>profile</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/main/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <!-- Header colapsible -->
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">profile</ion-title>
+      <ion-title size="large">Mi Perfil</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <div class="profile-container">
+    <!-- ===== SECCIÓN DEL AVATAR ===== -->
+    <div class="avatar-section">
+      <div class="profile-avatar-container">
+        <!-- Avatar con iniciales coloridas -->
+        <div class="profile-avatar" [style.background-color]="getAvatarColor()">
+          <span class="avatar-initials">{{ getUserInitials() }}</span>
+        </div>
+        <!-- Información del usuario -->
+        <div class="user-info">
+          <h2>{{ userProfile.displayName || 'Usuario' }}</h2>
+          <p>{{ userProfile.email }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== INFORMACIÓN PERSONAL (Solo visualización) ===== -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline"></ion-icon>
+          Información Personal
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Campo Nombre (Solo lectura) -->
+        <ion-item>
+          <ion-label position="stacked">Nombre Completo</ion-label>
+          <ion-input 
+            [value]="userProfile.displayName || 'No disponible'"
+            readonly="true">
+          </ion-input>
+        </ion-item>
+
+        <!-- Campo Email (Solo lectura) -->
+        <ion-item>
+          <ion-label position="stacked">Correo Electrónico</ion-label>
+          <ion-input 
+            [value]="userProfile.email || 'No disponible'"
+            readonly="true">
+          </ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ===== CONFIGURACIÓN ===== -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="settings-outline"></ion-icon>
+          Configuración
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Opción de cambiar contraseña -->
+        <ion-item button (click)="changePassword()" class="config-item">
+          <ion-icon name="key-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h3>Cambiar Contraseña</h3>
+            <p>Actualiza tu contraseña de acceso</p>
+          </ion-label>
+          <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ===== INFORMACIÓN ADICIONAL ===== -->
+    <ion-card *ngIf="userProfile.updatedAt" class="info-card">
+      <ion-card-content>
+        <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+        <div class="info-text">
+          <p><strong>Última Actualización:</strong></p>
+          <p>{{ userProfile.updatedAt | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

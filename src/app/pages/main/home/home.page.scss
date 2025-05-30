@@ -1,0 +1,392 @@
+// src/app/pages/main/home/home.page.scss
+
+.home-container {
+  padding: 20px 16px;
+  max-width: 100%;
+  background: #ffffff;
+}
+
+// ===== SECCIÓN DE BIENVENIDA =====
+.welcome-section {
+  margin-bottom: 32px;
+
+  .user-greeting {
+    margin-bottom: 20px;
+    text-align: center;
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      font-size: 1rem;
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+  }
+}
+
+// ===== ACCIONES PRINCIPALES =====
+.main-actions-section {
+  margin-bottom: 32px;
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px 0;
+  }
+
+  .actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .action-icon {
+        margin-right: 16px;
+        padding: 12px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        ion-icon {
+          font-size: 1.5rem;
+        }
+      }
+
+      .action-content {
+        flex: 1;
+
+        h4 {
+          font-size: 1rem;
+          font-weight: 600;
+          color: var(--ion-color-dark);
+          margin: 0 0 4px 0;
+        }
+
+        p {
+          font-size: 0.85rem;
+          color: var(--ion-color-medium);
+          margin: 0;
+        }
+      }
+
+      .action-arrow {
+        color: var(--ion-color-medium);
+        font-size: 1.2rem;
+      }
+
+      // Colores sutiles para cada acción
+      &.primary .action-icon {
+        background: rgba(var(--ion-color-primary-rgb), 0.1);
+        ion-icon { color: var(--ion-color-primary); }
+      }
+
+      &.success .action-icon {
+        background: rgba(var(--ion-color-success-rgb), 0.1);
+        ion-icon { color: var(--ion-color-success); }
+      }
+
+      &.warning .action-icon {
+        background: rgba(var(--ion-color-warning-rgb), 0.1);
+        ion-icon { color: var(--ion-color-warning); }
+      }
+    }
+  }
+}
+
+// ===== ESTADÍSTICAS =====
+.stats-section {
+  margin-bottom: 32px;
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+
+    .stat-card {
+      text-align: center;
+      padding: 16px 8px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+
+      .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--ion-color-primary);
+        margin-bottom: 4px;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--ion-color-medium);
+        font-weight: 500;
+      }
+    }
+  }
+
+  .stats-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+
+    ion-spinner {
+      --color: var(--ion-color-primary);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+  }
+}
+
+// ===== PRÓXIMO VIAJE =====
+.next-trip-section {
+  margin-bottom: 32px;
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px 0;
+  }
+
+  .trip-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    
+    .trip-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+
+      .trip-destination {
+        flex: 1;
+
+        h4 {
+          font-size: 1rem;
+          font-weight: 600;
+          color: var(--ion-color-dark);
+          margin: 0 0 4px 0;
+        }
+
+        p {
+          font-size: 0.85rem;
+          color: var(--ion-color-medium);
+          margin: 0;
+        }
+      }
+
+      .trip-countdown {
+        text-align: center;
+        margin-left: 16px;
+
+        .countdown-number {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--ion-color-success);
+        }
+
+        .countdown-label {
+          font-size: 0.75rem;
+          color: var(--ion-color-medium);
+        }
+      }
+    }
+  }
+}
+
+// ===== RECOMENDACIONES =====
+.recommendations-section {
+  margin-bottom: 32px;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin: 0;
+    }
+
+    ion-button {
+      --color: var(--ion-color-primary);
+      font-size: 0.9rem;
+    }
+  }
+
+  .destinations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .destination-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #e9ecef;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f8f9fa;
+      }
+
+      .destination-info {
+        h5 {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: var(--ion-color-dark);
+          margin: 0 0 2px 0;
+        }
+
+        p {
+          font-size: 0.8rem;
+          color: var(--ion-color-medium);
+          margin: 0;
+        }
+      }
+
+      .destination-rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        ion-icon {
+          font-size: 0.9rem;
+        }
+
+        span {
+          font-size: 0.85rem;
+          color: var(--ion-color-dark);
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// ===== TIP SIMPLE =====
+.tip-section {
+  margin-bottom: 32px;
+
+  .tip-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+
+    .tip-icon {
+      margin-right: 12px;
+      padding: 8px;
+      background: rgba(var(--ion-color-warning-rgb), 0.1);
+      border-radius: 8px;
+
+      ion-icon {
+        font-size: 1.2rem;
+        color: var(--ion-color-warning);
+      }
+    }
+
+    .tip-content {
+      flex: 1;
+
+      h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        margin: 0 0 4px 0;
+      }
+
+      p {
+        font-size: 0.85rem;
+        color: var(--ion-color-medium);
+        margin: 0;
+        line-height: 1.4;
+      }
+    }
+  }
+}
+
+// ===== RESPONSIVE =====
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+
+    .stat-card {
+      padding: 12px 6px;
+
+      .stat-number {
+        font-size: 1.3rem;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  .home-container {
+    padding: 16px 12px;
+  }
+
+  .main-actions-section {
+    .actions-grid .action-card {
+      padding: 14px;
+
+      .action-icon {
+        margin-right: 12px;
+        padding: 10px;
+      }
+    }
+  }
+}

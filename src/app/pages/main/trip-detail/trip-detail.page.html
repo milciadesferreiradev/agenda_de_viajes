@@ -1,0 +1,510 @@
+<!-- src/app/pages/main/trip-detail/trip-detail.page.html -->
+<ion-content [fullscreen]="true" class="trip-detail-page">
+  
+  <!-- ===== HERO SECTION CON IMAGEN ===== -->
+  <div class="hero-section" *ngIf="trip">
+  <img [src]="trip.image" [alt]="trip.destination" class="hero-image">
+  <div class="hero-overlay">
+    
+    <!-- BOTÓN DE VOLVER - AGREGAR AQUÍ -->
+    <ion-button 
+      fill="clear" 
+      size="small" 
+      class="back-button"
+      (click)="goBack()">
+      <ion-icon name="arrow-back" color="light"></ion-icon>
+    </ion-button>
+
+      <div class="hero-content">
+        <h1>{{ trip.destination }}</h1>
+        <div class="trip-meta">
+          <div class="meta-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ formatDateRange(trip.startDate, trip.endDate) }}</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ trip.duration }} días</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>{{ trip.travelers }} {{ trip.travelers === 1 ? 'persona' : 'personas' }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Botones de acción en el hero -->
+      <div class="hero-actions">
+        <ion-button 
+          fill="clear" 
+          size="small" 
+          class="hero-btn"
+          (click)="toggleFavorite()">
+          <ion-icon 
+            [name]="trip.isFavorite ? 'heart' : 'heart-outline'"
+            [color]="trip.isFavorite ? 'danger' : 'light'">
+          </ion-icon>
+        </ion-button>
+        <ion-button 
+          fill="clear" 
+          size="small" 
+          class="hero-btn"
+          (click)="shareTrip()">
+          <ion-icon name="share-outline" color="light"></ion-icon>
+        </ion-button>
+        <ion-button 
+          fill="clear" 
+          size="small" 
+          class="hero-btn"
+          (click)="showMoreOptions()">
+          <ion-icon name="ellipsis-vertical" color="light"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <div class="trip-detail-container" *ngIf="trip">
+    
+    <!-- ===== INFORMACIÓN GENERAL ===== -->
+    <div class="info-section">
+      <div class="status-badge">
+        <ion-badge 
+          [color]="getStatusColor(trip.status)"
+          class="trip-status-badge">
+          {{ getStatusText(trip.status) }}
+        </ion-badge>
+        <div class="countdown" *ngIf="trip.status === 'active' && trip.daysUntilTrip >= 0">
+          <span class="countdown-number">{{ trip.daysUntilTrip }}</span>
+          <span class="countdown-label">días restantes</span>
+        </div>
+      </div>
+
+      <div class="trip-stats">
+        <div class="stat-item">
+          <div class="stat-value">{{ trip.budget }}</div>
+          <div class="stat-label">Presupuesto</div>
+        </div>
+        <div class="stat-item" *ngIf="trip.status === 'active'">
+          <div class="stat-value">{{ trip.completionPercentage }}%</div>
+          <div class="stat-label">Completado</div>
+        </div>
+        <div class="stat-item" *ngIf="trip.rating && trip.status === 'completed'">
+          <div class="stat-value">
+            <span class="rating-number">{{ trip.rating }}</span>
+            <ion-icon name="star" color="warning"></ion-icon>
+          </div>
+          <div class="stat-label">Calificación</div>
+        </div>
+        <div class="stat-item" *ngIf="trip.placesVisited">
+          <div class="stat-value">{{ trip.placesVisited }}</div>
+          <div class="stat-label">Lugares</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TABS DE CONTENIDO ===== -->
+    <div class="content-tabs">
+      <div class="tab-buttons">
+        <button 
+          *ngFor="let tab of contentTabs" 
+          class="tab-button"
+          [class.active]="selectedContentTab === tab.id"
+          (click)="selectContentTab(tab.id)">
+          <ion-icon [name]="tab.icon"></ion-icon>
+          <span>{{ tab.label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== CONTENIDO POR TAB ===== -->
+    
+    <!-- TAB: ITINERARIO -->
+    <div *ngIf="selectedContentTab === 'itinerary'" class="tab-content">
+      <div class="section-header">
+        <h3>📅 Itinerario del viaje</h3>
+        <ion-button 
+          *ngIf="trip.status === 'active' || trip.status === 'draft'" 
+          fill="outline" 
+          size="small"
+          (click)="editItinerary()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Editar
+        </ion-button>
+      </div>
+
+      <div class="itinerary-timeline">
+        <div 
+          *ngFor="let day of itinerary; let i = index" 
+          class="timeline-day">
+          
+          <div class="day-marker">
+            <div class="day-number">{{ i + 1 }}</div>
+            <div class="day-line" *ngIf="i < itinerary.length - 1"></div>
+          </div>
+          
+          <div class="day-content">
+            <div class="day-header">
+              <h4>Día {{ i + 1 }}</h4>
+              <span class="day-date">{{ formatDate(day.date) }}</span>
+            </div>
+            
+            <div class="activities-list">
+              <div 
+                *ngFor="let activity of day.activities" 
+                class="activity-item">
+                <div class="activity-time">{{ activity.time }}</div>
+                <div class="activity-details">
+                  <h5>{{ activity.title }}</h5>
+                  <p>{{ activity.description }}</p>
+                  <div class="activity-meta" *ngIf="activity.location || activity.cost">
+                    <span *ngIf="activity.location" class="location">
+                      <ion-icon name="location-outline"></ion-icon>
+                      {{ activity.location }}
+                    </span>
+                    <span *ngIf="activity.cost" class="cost">
+                      <ion-icon name="wallet-outline"></ion-icon>
+                      {{ activity.cost }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <ion-button 
+              *ngIf="trip.status === 'active' || trip.status === 'draft'"
+              fill="clear" 
+              size="small" 
+              color="primary"
+              (click)="addActivity(i)">
+              <ion-icon name="add" slot="start"></ion-icon>
+              Agregar actividad
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón agregar día -->
+      <ion-button 
+        *ngIf="trip.status === 'active' || trip.status === 'draft'"
+        expand="block" 
+        fill="outline" 
+        color="primary"
+        class="add-day-btn"
+        (click)="addDay()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Agregar día
+      </ion-button>
+    </div>
+
+    <!-- TAB: LUGARES -->
+    <div *ngIf="selectedContentTab === 'places'" class="tab-content">
+      <div class="section-header">
+        <h3>📍 Lugares de interés</h3>
+        <ion-button 
+          fill="outline" 
+          size="small"
+          (click)="viewOnMap()">
+          <ion-icon name="map-outline" slot="start"></ion-icon>
+          Ver mapa
+        </ion-button>
+      </div>
+
+      <div class="places-grid">
+        <div 
+          *ngFor="let place of places" 
+          class="place-card"
+          (click)="viewPlaceDetail(place)">
+          
+          <div class="place-image">
+            <img [src]="place.image" [alt]="place.name" loading="lazy">
+            <div class="place-category">
+              <ion-badge color="primary">{{ place.category }}</ion-badge>
+            </div>
+          </div>
+          
+          <div class="place-content">
+            <h4>{{ place.name }}</h4>
+            <div class="place-location">
+              <ion-icon name="location-outline"></ion-icon>
+              <span>{{ place.address }}</span>
+            </div>
+            <div class="place-rating" *ngIf="place.rating">
+              <div class="stars">
+                <ion-icon 
+                  *ngFor="let star of getStarsArray(place.rating)" 
+                  name="star" 
+                  color="warning">
+                </ion-icon>
+              </div>
+              <span class="rating-text">{{ place.rating }} ({{ place.reviews }} reseñas)</span>
+            </div>
+            <p class="place-description">{{ place.description }}</p>
+            <div class="place-meta">
+              <span class="price" *ngIf="place.price">{{ place.price }}</span>
+              <span class="duration" *ngIf="place.duration">
+                <ion-icon name="time-outline"></ion-icon>
+                {{ place.duration }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ALOJAMIENTO -->
+    <div *ngIf="selectedContentTab === 'accommodation'" class="tab-content">
+      <div class="section-header">
+        <h3>🏨 Alojamiento</h3>
+        <ion-button 
+          *ngIf="trip.status === 'active' || trip.status === 'draft'"
+          fill="outline" 
+          size="small"
+          (click)="editAccommodation()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Editar
+        </ion-button>
+      </div>
+
+      <div class="accommodation-list">
+        <div 
+          *ngFor="let hotel of accommodation" 
+          class="accommodation-card">
+          
+          <div class="hotel-image">
+            <img [src]="hotel.image" [alt]="hotel.name" loading="lazy">
+            <div class="hotel-rating">
+              <ion-icon name="star" color="warning"></ion-icon>
+              <span>{{ hotel.rating }}</span>
+            </div>
+          </div>
+          
+          <div class="hotel-content">
+            <div class="hotel-header">
+              <h4>{{ hotel.name }}</h4>
+              <div class="hotel-price">{{ hotel.pricePerNight }}/noche</div>
+            </div>
+            
+            <div class="hotel-location">
+              <ion-icon name="location-outline"></ion-icon>
+              <span>{{ hotel.address }}</span>
+            </div>
+            
+            <div class="check-dates">
+              <div class="check-in">
+                <span class="label">Check-in:</span>
+                <span class="date">{{ formatDate(hotel.checkIn) }}</span>
+              </div>
+              <div class="check-out">
+                <span class="label">Check-out:</span>
+                <span class="date">{{ formatDate(hotel.checkOut) }}</span>
+              </div>
+            </div>
+            
+            <div class="hotel-amenities">
+              <ion-chip 
+                *ngFor="let amenity of hotel.amenities.slice(0, 3)" 
+                size="small" 
+                color="tertiary" 
+                outline="true">
+                {{ amenity }}
+              </ion-chip>
+              <span *ngIf="hotel.amenities.length > 3" class="more-amenities">
+                +{{ hotel.amenities.length - 3 }} más
+              </span>
+            </div>
+            
+            <div class="hotel-actions">
+              <ion-button size="small" fill="outline" (click)="viewHotelDetails(hotel)">
+                Ver detalles
+              </ion-button>
+              <ion-button size="small" fill="outline" (click)="getDirections(hotel)">
+                <ion-icon name="navigate-outline" slot="start"></ion-icon>
+                Direcciones
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: TRANSPORTE -->
+    <div *ngIf="selectedContentTab === 'transport'" class="tab-content">
+      <div class="section-header">
+        <h3>✈️ Transporte</h3>
+        <ion-button 
+          *ngIf="trip.status === 'active' || trip.status === 'draft'"
+          fill="outline" 
+          size="small"
+          (click)="editTransport()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Editar
+        </ion-button>
+      </div>
+
+      <div class="transport-timeline">
+        <div 
+          *ngFor="let transport of transportation; let i = index" 
+          class="transport-item">
+          
+          <div class="transport-icon">
+            <ion-icon [name]="getTransportIcon(transport.type)"></ion-icon>
+          </div>
+          
+          <div class="transport-content">
+            <div class="transport-header">
+              <h4>{{ transport.type }}</h4>
+              <div class="transport-status">
+                <ion-badge [color]="transport.confirmed ? 'success' : 'warning'">
+                  {{ transport.confirmed ? 'Confirmado' : 'Pendiente' }}
+                </ion-badge>
+              </div>
+            </div>
+            
+            <div class="route-info">
+              <div class="departure">
+                <span class="location">{{ transport.from }}</span>
+                <span class="time">{{ transport.departureTime }}</span>
+              </div>
+              <div class="arrow">
+                <ion-icon name="arrow-forward"></ion-icon>
+              </div>
+              <div class="arrival">
+                <span class="location">{{ transport.to }}</span>
+                <span class="time">{{ transport.arrivalTime }}</span>
+              </div>
+            </div>
+            
+            <div class="transport-details">
+              <div class="detail-item" *ngIf="transport.company">
+                <span class="label">Compañía:</span>
+                <span class="value">{{ transport.company }}</span>
+              </div>
+              <div class="detail-item" *ngIf="transport.reference">
+                <span class="label">Referencia:</span>
+                <span class="value">{{ transport.reference }}</span>
+              </div>
+              <div class="detail-item" *ngIf="transport.cost">
+                <span class="label">Costo:</span>
+                <span class="value">{{ transport.cost }}</span>
+              </div>
+            </div>
+            
+            <div class="transport-actions" *ngIf="transport.confirmed">
+              <ion-button size="small" fill="clear" (click)="viewTicket(transport)">
+                <ion-icon name="document-text-outline" slot="start"></ion-icon>
+                Ver ticket
+              </ion-button>
+              <ion-button size="small" fill="clear" (click)="checkIn(transport)">
+                <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+                Check-in
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: GASTOS -->
+    <div *ngIf="selectedContentTab === 'expenses'" class="tab-content">
+      <div class="section-header">
+        <h3>💰 Gastos del viaje</h3>
+        <ion-button 
+          *ngIf="trip.status === 'active' || trip.status === 'draft'"
+          fill="outline" 
+          size="small"
+          (click)="addExpense()">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Agregar
+        </ion-button>
+      </div>
+
+      <div class="expenses-summary">
+        <div class="budget-overview">
+          <div class="budget-item">
+            <span class="label">Presupuesto:</span>
+            <span class="amount total">{{ trip.budget }}</span>
+          </div>
+          <div class="budget-item">
+            <span class="label">Gastado:</span>
+            <span class="amount spent">${{ totalSpent }}</span>
+          </div>
+          <div class="budget-item">
+            <span class="label">Restante:</span>
+            <span class="amount remaining" [class.negative]="isOverBudget">
+              ${{ budgetRemaining }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="budget-progress">
+          <div class="progress-bar">
+            <div 
+              class="progress-fill" 
+              [style.width.%]="budgetUsedPercentage"
+              [class.over-budget]="isOverBudget">
+            </div>
+          </div>
+          <span class="progress-text">{{ budgetUsedPercentage }}% usado</span>
+        </div>
+      </div>
+
+      <div class="expenses-by-category">
+        <h4>Gastos por categoría</h4>
+        <div class="category-list">
+          <div 
+            *ngFor="let category of expenseCategories" 
+            class="category-item">
+            <div class="category-info">
+              <ion-icon [name]="category.icon" [color]="category.color"></ion-icon>
+              <span class="category-name">{{ category.name }}</span>
+            </div>
+            <span class="category-amount">${{ category.amount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="expenses-list">
+        <h4>Detalle de gastos</h4>
+        <div 
+          *ngFor="let expense of expenses" 
+          class="expense-item">
+          
+          <div class="expense-icon">
+            <ion-icon [name]="getExpenseIcon(expense.category)"></ion-icon>
+          </div>
+          
+          <div class="expense-details">
+            <div class="expense-header">
+              <h5>{{ expense.description }}</h5>
+              <span class="expense-amount">${{ expense.amount }}</span>
+            </div>
+            <div class="expense-meta">
+              <span class="expense-category">{{ expense.category }}</span>
+              <span class="expense-date">{{ formatDate(expense.date) }}</span>
+            </div>
+          </div>
+          
+          <ion-button 
+            *ngIf="trip.status === 'active' || trip.status === 'draft'"
+            fill="clear" 
+            size="small" 
+            color="medium"
+            (click)="editExpense(expense)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== LOADING STATE ===== -->
+  <div *ngIf="!trip" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando detalles del viaje...</p>
+  </div>
+
+
+
+</ion-content>

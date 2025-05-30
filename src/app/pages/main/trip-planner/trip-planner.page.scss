@@ -1,0 +1,205 @@
+/* src/app/pages/main/trip-planner/trip-planner.page.scss */
+
+/* ===== CONFIGURACIÓN DEL CONTENIDO PRINCIPAL ===== */
+/* Fondo blanco solo para esta página */
+ion-content {
+  --background: #ffffff !important;
+}
+
+/* ===== CONTENEDOR PRINCIPAL DE LA PÁGINA ===== */
+.trip-planner-container {
+  padding: 20px 16px 16px 16px;  // Espaciado optimizado
+  max-width: 600px;              // Ancho máximo para centrar
+  margin: 0 auto;                // Centrar horizontalmente
+
+  /* ===== SECCIÓN DEL TÍTULO PRINCIPAL ===== */
+  .header-section {
+    text-align: center;
+    margin-bottom: 20px;
+    
+    /* Título principal */
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--ion-color-primary);
+      margin: 0 0 8px 0;  // Reset y espacio abajo
+    }
+    
+    /* Subtítulo descriptivo */
+    p {
+      color: var(--ion-color-medium);
+      font-size: 16px;
+      margin: 0;  // Sin márgenes
+    }
+  }
+
+  /* ===== BOTÓN DE ACCIÓN RÁPIDA ===== */
+  .quick-actions {
+    margin-bottom: 20px;
+    
+    .action-button {
+      --border-radius: 12px;
+      height: 48px;
+      font-weight: 600;
+    }
+  }
+
+  /* ===== FORMULARIO DE PLANIFICACIÓN ===== */
+  .planning-form {
+    margin-bottom: 20px;
+    --border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    
+    /* Header de la tarjeta del formulario */
+    ion-card-header {
+      ion-card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ion-color-primary);
+        
+        ion-icon {
+          font-size: 24px;
+        }
+      }
+    }
+    
+    /* Items del formulario */
+    .form-item {
+      --background: #f8f9fa;
+      --border-radius: 12px;
+      margin-bottom: 16px;
+      --padding-start: 16px;
+      --padding-end: 16px;
+      
+      ion-icon {
+        margin-right: 12px;
+        font-size: 20px;
+      }
+      
+      ion-input, ion-select {
+        --padding-start: 0;
+        font-size: 16px;
+      }
+    }
+    
+    /* Fila de fechas */
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      
+      .date-item {
+        margin-bottom: 16px;
+      }
+    }
+  }
+
+  /* ===== BOTONES DE ACCIÓN PRINCIPALES ===== */
+  .action-buttons {
+    margin-bottom: 20px;
+    
+    ion-button {
+      --border-radius: 12px;
+      height: 48px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* ===== TARJETA DE SUGERENCIAS ===== */
+  .suggestions-card {
+    --border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    
+    ion-card-header {
+      ion-card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ion-color-success);
+        
+        ion-icon {
+          font-size: 24px;
+        }
+      }
+    }
+    
+    /* Grid de chips de destinos */
+    .suggestions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      
+      ion-chip {
+        --border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.3);
+        }
+        
+        ion-icon {
+          margin-right: 4px;
+        }
+      }
+    }
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .trip-planner-container {
+    padding: 16px 12px;
+    
+    .header-section {
+      margin-bottom: 16px;
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      p {
+        font-size: 14px;
+      }
+    }
+    
+    .date-row {
+      grid-template-columns: 1fr;
+      
+      .date-item {
+        margin-bottom: 12px;
+      }
+    }
+    
+    .suggestions-grid {
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+  }
+}
+
+/* ===== MODO OSCURO ===== */
+@media (prefers-color-scheme: dark) {
+  .trip-planner-container {
+    .form-item {
+      --background: #2d2d2d;
+    }
+  }
+}
+
+// Estilos para mensajes de error
+.error-message {
+  padding: 4px 16px 8px 16px;
+  
+  ion-text {
+    small {
+      font-weight: 500;
+    }
+  }
+}

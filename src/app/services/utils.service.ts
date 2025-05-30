@@ -40,4 +40,9 @@ getFromLocalStorage(key: string) {
   return JSON.parse(localStorage.getItem(key));
 }
 
+// ========== Remueve un elemento desde localStorage ==========
+removeFromLocalStorage(key: string) {
+  return localStorage.removeItem(key);
+}
+
 }

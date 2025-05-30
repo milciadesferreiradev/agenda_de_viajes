@@ -1,30 +1,32 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeaderComponent } from './componets/header/header.component';
-import { CustomInputComponent } from './componets/custom-input/custom-input.component';
-import { LogoComponent } from './componets/logo/logo.component';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-
+// Componentes
+import { HeaderComponent } from './components/header/header.component';
+import { CustomInputComponent } from './components/custom-input/custom-input.component';
+import { LogoComponent } from './components/logo/logo.component';
+import { SideMenuComponent } from './components/side-menu/side-menu.component';
 
 @NgModule({
   declarations: [
     HeaderComponent,
     CustomInputComponent,
-    LogoComponent
-  ],
-  exports: [
-    HeaderComponent,
-    CustomInputComponent,
-    LogoComponent
+    LogoComponent,
+    SideMenuComponent  // Solo si tiene standalone: false
   ],
   imports: [
     CommonModule,
     IonicModule,
-    ReactiveFormsModule, 
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
+  ],
+  exports: [
+    HeaderComponent,
+    CustomInputComponent,
+    LogoComponent,
+    SideMenuComponent
   ]
 })
 export class SharedModule { }
-      
